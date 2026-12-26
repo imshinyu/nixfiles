@@ -1,1 +1,0 @@
-/home/shinyu/.dotfiles/fish/config.fish

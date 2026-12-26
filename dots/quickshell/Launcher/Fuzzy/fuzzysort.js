@@ -1,1 +1,0 @@
-/home/shinyu/.dotfiles/quickshell/Launcher/Fuzzy/fuzzysort.js

@@ -1,1 +1,0 @@
-/home/shinyu/.dotfiles/matugen/scripts/papirus-recolor-generated.sh

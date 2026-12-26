@@ -1,1 +1,0 @@
-/home/shinyu/.dotfiles/yazi/plugins/sudo.yazi/assets/fs.nu

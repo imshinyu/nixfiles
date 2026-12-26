@@ -1,1 +1,0 @@
-/home/shinyu/.dotfiles/quickshell/Bar/Modules/ClockWidget.qml

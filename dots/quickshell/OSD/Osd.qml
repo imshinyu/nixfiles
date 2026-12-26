@@ -1,1 +1,0 @@
-/home/shinyu/.dotfiles/quickshell/OSD/Osd.qml

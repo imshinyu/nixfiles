@@ -7,12 +7,34 @@ in
     isNormalUser = true;
     description = "shinyu";
     shell = pkgs.fish;
-    extraGroups = [ "networkmanager" "wheel" "users" "kvm" "libvirtd"];
+    extraGroups = [ "wheel" "users" "kvm" "libvirtd" "docker"];
   };
-  # hjem.extraModules = [inputs.hjem-impure.hjemModules.default];
-  # hjem.users.shinyu = {
-  #   user = "shinyu";
-  #   directory = "/home/shinyu";
+  hjem.extraModules = [
+  inputs.nixcord.hjemModules.nixcord
+  inputs.hjem-impure.hjemModules.default
+  ];
+  hjem.users.shinyu = {
+    user = "shinyu";
+    directory = "/home/shinyu";
+    programs = {
+      nixcord = {
+        enable = true;
+        discord.phoenix.enable = true;
+        discord.phoenix.clientMod = "sunbird";
+        config.plugins.sunbird = {
+          blur-nsfw.enable = true;
+          fakenitro.enable = true;
+          desktop-themes.enable = true;
+          game-activity-toggle.enable = true;
+          native-titlebar.enable = true;
+          no-ads.enable = true;
+          no-blocked-messages.enable = true;
+          no-telemetry.enable = true;
+          read-all.enable = true;
+          silent-message-toggle.enable = true;
+        };
+      };
+    };
   #   impure = {
   #     enable = true;
   #     dotsDir = "${dots}";
@@ -35,5 +57,5 @@ in
   #     "yazi".source = dots + "/yazi";
   #     "swaync".source = dots + "/swaync";
   #   };
-  # };
+  };
 }

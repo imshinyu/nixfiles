@@ -8,11 +8,8 @@
     alsa.enable = true;
     alsa.support32Bit = true;
     pulse.enable = true;
-    jack.enable = true;
   };
   
-  virtualisation.libvirtd.enable = true;
-  programs.virt-manager.enable = true;
   
   hardware.graphics = {
     enable32Bit = true;
@@ -24,10 +21,13 @@
     enableSSHSupport = true;
     pinentryPackage = lib.mkForce pkgs.pinentry-qt;
   };
-  networking.firewall.allowedTCPPorts = [ 8443 8001 ];
-  networking.firewall.allowedUDPPorts = [ 8001 ];
+  networking.firewall.allowedTCPPorts = [ ];
+  networking.firewall.allowedUDPPorts = [ ];
+  networking.hosts = {
+    "192.168.1.4" = [ "onyx" ];
+  };
   # networking.firewall.enable = false;
 
-  system.stateVersion = "25.11"; # Did you read the comment?
+  system.stateVersion = "26.11"; # Did you read the comment?
 
 }

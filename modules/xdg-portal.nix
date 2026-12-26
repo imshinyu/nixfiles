@@ -1,38 +1,56 @@
-{ config, pkgs, inputs, ... }:
+{ lib, config, pkgs, inputs, ... }:
 {
   xdg.portal = {
     enable = true;
-    # xdgOpenUsePortal = true;
+    xdgOpenUsePortal = true;
     wlr.enable = true;
     extraPortals = with pkgs; [
+      xdg-desktop-portal-umbriel
       xdg-desktop-portal-gtk
-      xdg-desktop-portal-hyprland
+      xdg-desktop-portal-gnome
+      xdg-desktop-portal-termfilechooser
     ];
   };
   xdg.portal.config = {
-    common = {
-      default = [
-        "gtk"
+    # common = {
+    #   default = [
+    #     "gtk"
+    #   ];
+    #   "org.freedesktop.impl.portal.FileChooser" = [
+    #     "termfilechooser"
+    #   ];
+    # };
+    sway = {
+      default =  lib.mkForce [
+        "umbriel;gtk"
       ];
       "org.freedesktop.impl.portal.FileChooser" = [
-        "gtk"
+        "luciole"
       ];
     };
-    mango = {
-      default = [
-        "gtk"
-      ];
-      "org.freedesktop.impl.portal.FileChooser" = [
-        "gtk"
-      ];
-    };
-    niri = {
-      default = [
-        "hyprland;gtk"
-      ];
-      "org.freedesktop.impl.portal.FileChooser" = [
-        "gtk"
-      ];
-    };
+  #   umbriel = {
+  #     default = [
+  #       "umbriel;gtk"
+  #     ];
+  #     "org.freedesktop.impl.portal.FileChooser" = [
+  #       "termfilechooser"
+  #     ];
+  #   };
+  #   mango = {
+  #     default = [
+  #       "wlr;gtk"
+  #     ];
+  #     "org.freedesktop.impl.portal.FileChooser" = [
+  #       "termfilechooser"
+  #     ];
+  #   };
+  #   niri = {
+  #     default = [
+  #       "wlr;gtk"
+  #     ];
+  #     "org.freedesktop.impl.portal.FileChooser" = [
+  #       "termfilechooser"
+  #     ];
+  #   };
   };
 }

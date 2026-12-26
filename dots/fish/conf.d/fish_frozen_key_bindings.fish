@@ -1,1 +1,0 @@
-/home/shinyu/.dotfiles/fish/conf.d/fish_frozen_key_bindings.fish

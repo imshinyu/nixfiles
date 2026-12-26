@@ -1,1 +1,0 @@
-/home/shinyu/.dotfiles/yazi/plugins/recycle-bin.yazi/main.lua

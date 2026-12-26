@@ -3,7 +3,7 @@
   users.users.family = {
     isNormalUser = true;
     description = "family";
-    shell = pkgs.fish;
-    extraGroups = [ "networkmanager" "wheel" "users"];
+    # shell = pkgs.fish;
+    extraGroups = [ "wheel" "users"];
   };
 }

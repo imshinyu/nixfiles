@@ -1,1 +1,0 @@
-/home/shinyu/.dotfiles/matugen/templates/papirus-recolor.sh

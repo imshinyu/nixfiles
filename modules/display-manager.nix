@@ -6,9 +6,7 @@
     enable = true;
     settings = {
       default_session = {
-        # command = "${pkgs.tuigreet}/bin/tuigreet --user-menu --remember --remember-user-session --time --cmd ${pkgs.labwc}";
-        # command = "${inputs.niri.packages.${pkgs.system}.niri}/bin/niri --config /var/lib/greetd/niri/config.kdl";
-        command = "${inputs.labwc.packages.${pkgs.system}.labwc}/bin/labwc -S '${pkgs.noctalia-shell}/bin/qs -p /var/lib/greetd/myGreet/shell.qml'";
+        command = "${pkgs.labwc}/bin/labwc -S '${pkgs.quickshell}/bin/qs -p /var/lib/greetd/Greeter/shell.qml'";
         user = "greeter";
       };
     };

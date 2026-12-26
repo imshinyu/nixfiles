@@ -6,8 +6,8 @@ in
   users.users.biscuit = {
     isNormalUser = true;
     description = "biscuit";
-    shell = pkgs.fish;
-    extraGroups = [ "networkmanager" "wheel" "users"];
+    # shell = pkgs.fish;
+    extraGroups = [ "wheel" "users"];
   };
   # hjem.extraModules = [inputs.hjem-impure.hjemModules.default];
   # hjem.users.biscuit = {

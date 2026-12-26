@@ -1,1 +1,0 @@
-/home/shinyu/.dotfiles/yazi/init.lua

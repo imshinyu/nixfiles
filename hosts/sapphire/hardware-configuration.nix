@@ -14,32 +14,37 @@
   boot.extraModulePackages = [ ];
 
   fileSystems."/" =
-    { device = "/dev/disk/by-uuid/48c154c5-ee65-4a3e-a606-a8926127c2af";
+    { device = "/dev/disk/by-uuid/f6553dda-4a54-4bc8-b78e-3eb52aca3564";
       fsType = "btrfs";
-      options = [ "rw" "noatime" "compress=zstd:3" "space_cache=v2" "ssd" "discard=async" "subvol=root" ];
+      options = [ "rw" "noatime" "compress=zstd:3" "space_cache=v2" "ssd" "discard=async" "subvol=@" ];
     };
 
   fileSystems."/home" =
-    { device = "/dev/disk/by-uuid/48c154c5-ee65-4a3e-a606-a8926127c2af";
+    { device = "/dev/disk/by-uuid/f6553dda-4a54-4bc8-b78e-3eb52aca3564";
       fsType = "btrfs";
       options = [ "rw" "noatime" "compress=zstd:3" "space_cache=v2" "ssd" "discard=async" "subvol=@home" ];
     };
 
   fileSystems."/nix" =
-    { device = "/dev/disk/by-uuid/48c154c5-ee65-4a3e-a606-a8926127c2af";
+    { device = "/dev/disk/by-uuid/f6553dda-4a54-4bc8-b78e-3eb52aca3564";
       fsType = "btrfs";
-      options = [ "rw" "noatime" "compress=zstd:3" "space_cache=v2" "ssd" "discard=async" "subvol=nix" ];
+      options = [ "rw" "noatime" "compress=zstd:3" "space_cache=v2" "ssd" "discard=async" "subvol=@nix" ];
     };
+  # fileSystems."/var/lib/flatpak" =
+  #   { device = "/dev/disk/by-uuid/f6553dda-4a54-4bc8-b78e-3eb52aca3564";
+  #     fsType = "btrfs";
+  #     options = [ "rw" "noatime" "compress=zstd:3" "space_cache=v2" "ssd" "discard=async" "subvol=@flatpak" ];
+  #   };
 
   fileSystems."/boot" =
-    { device = "/dev/disk/by-uuid/0BE3-D198";
+    { device = "/dev/disk/by-uuid/D713-716C";
       fsType = "vfat";
       options = [ "fmask=0022" "dmask=0022" ];
     };
   fileSystems."/mnt/windows" =
     { device = "/dev/disk/by-label/Windows";
-      fsType = "ntfs-3g";
-      options = [ "rw" "allow_other" "uid=1000" "gid=100" "nofail" "exec" "x-gvfs-show" "user" "umask=000" "0" "0"];
+      fsType = "ntfs";
+      options = [ "rw" "uid=1000" "gid=100" "nofail" "x-gvfs-show" "user" "exec" "umask=000"];
     };
   fileSystems."/mnt/xraydisk" =
     { device = "/dev/disk/by-label/XrayDisk";
@@ -49,12 +54,25 @@
   fileSystems."/mnt/hdd" =
     { device = "/dev/disk/by-label/HDD";
       fsType = "btrfs";
-      options = [ "rw" "nofail" "noatime" "compress=zstd:3" "ssd" "x-gvfs-show" "discard=async" "space_cache=v2"];
+      options = [ "rw" "nofail" "noatime" "compress=zstd:3" "x-gvfs-show" "discard=async" "space_cache=v2"];
     };
 
 
-  zramSwap.enable = true;
-  swapDevices = [ ];
+  zramSwap.enable = false;
+  swapDevices = [{
+    device = "/dev/disk/by-uuid/a50404f8-1877-4d3a-b2f8-36c32a2beb09";
+    options = [ "discard" ];
+  }];
+  boot.zswap = {
+    enable = true;
+    # And optionally configure further:
+    maxPoolPercent = 50;
+    shrinkerEnabled = true;
+    compressor = "lz4";
+    acceptThresholdPercent = 90;
+  };
+
+
 
   nixpkgs.hostPlatform = lib.mkDefault "x86_64-linux";
   hardware.cpu.intel.updateMicrocode = lib.mkDefault config.hardware.enableRedistributableFirmware;

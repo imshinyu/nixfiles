@@ -1,1 +1,0 @@
-/home/shinyu/.dotfiles/quickshell/greetd/shell.qml
