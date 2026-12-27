@@ -84,13 +84,14 @@ in
     
   ]) ++ (with pkgs; [
     # inputs.awww.packages.${pkgs.stdenv.hostPlatform.system}.awww
-    (inputs.awww.packages.${pkgs.stdenv.hostPlatform.system}.default.overrideAttrs (old: {
-      cargoBuildFlags = (old.cargoBuildFlags or [ ]) ++ [ "--features=jxl" ];
-    }))
+    # (inputs.awww.packages.${pkgs.stdenv.hostPlatform.system}.default.overrideAttrs (old: {
+    #   cargoBuildFlags = (old.cargoBuildFlags or [ ]) ++ [ "--features=jxl" ];
+    # }))
     # inputs.helix.packages.${pkgs.stdenv.hostPlatform.system}.helix
     # inputs.qtengine.packages.${pkgs.stdenv.hostPlatform.system}.default
     # inputs.qtengine.packages.${pkgs.stdenv.hostPlatform.system}.default.qt5
     inputs.meowim.packages.${pkgs.stdenv.hostPlatform.system}.default
+    inotify-tools
     opencode
     gallery-dl
     sshfs

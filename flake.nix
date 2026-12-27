@@ -4,10 +4,10 @@
   inputs = {
     nixpkgs.url = "github:NixOS/nixpkgs/nixos-26.11";
     nixpkgs-unstable.url = "github:NixOS/nixpkgs/nixos-unstable";
-    awww = {
-      url = "git+https://codeberg.org/LGFae/awww";    
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
+    # awww = {
+    #   url = "git+https://codeberg.org/LGFae/awww";    
+    #   inputs.nixpkgs.follows = "nixpkgs";
+    # };
     nixcord.url = "github:4evy/nixcord";
     luciole.url = "github:noctalia-dev/luciole";
     nix-index.url = "github:nix-community/nix-index-database";
