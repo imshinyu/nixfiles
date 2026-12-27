@@ -90,7 +90,7 @@ in
     # inputs.helix.packages.${pkgs.stdenv.hostPlatform.system}.helix
     # inputs.qtengine.packages.${pkgs.stdenv.hostPlatform.system}.default
     # inputs.qtengine.packages.${pkgs.stdenv.hostPlatform.system}.default.qt5
-    inputs.meowim.packages.${pkgs.stdenv.hostPlatform.system}.default
+    # inputs.meowim.packages.${pkgs.stdenv.hostPlatform.system}.default
     inotify-tools
     opencode
     gallery-dl
