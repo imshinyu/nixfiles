@@ -27,10 +27,10 @@
       inputs.nixpkgs.follows = "";
       inputs.hjem.follows = "";
     };
-    meowim = {
-      url = "path:/home/shinyu/Projects/meowim";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
+    # meowim = {
+    #   url = "path:/home/shinyu/Projects/meowim";
+    #   inputs.nixpkgs.follows = "nixpkgs";
+    # };
     # millennium = {
     #   url = "path:/home/shinyu/nixfiles/programs/millennium";
     #   inputs.nixpkgs.follows = "nixpkgs-unstable";
